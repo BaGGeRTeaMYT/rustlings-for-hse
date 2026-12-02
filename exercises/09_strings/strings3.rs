@@ -5,9 +5,9 @@ fn trim_me(input: &str) -> &str {
 
 fn compose_me(input: &str) -> String {
     // TODO: Add " world!" to the string! There are multiple ways to do this.
-    let mut s = String::new();
-    input.clone_into(&mut s);
-    s.push_str(" world!")
+    let mut var: String = input.to_string();
+    var.push_str(" world!");
+    var
 }
 
 fn replace_me(input: &str) -> String {
