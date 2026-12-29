@@ -14,7 +14,11 @@ fn fruit_basket() -> HashMap<String, u32> {
     basket.insert(String::from("banana"), 2);
 
     // TODO: Put more fruits in your basket.
-
+    basket.insert(String::from("mango"), 1);
+    basket.insert(String::from("apple"), 1);
+    basket.insert(String::from("peach"), 1);
+    basket.insert(String::from("orange"), 1);
+    
     basket
 }
 

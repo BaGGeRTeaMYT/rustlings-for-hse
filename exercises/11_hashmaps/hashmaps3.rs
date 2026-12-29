@@ -15,6 +15,11 @@ struct TeamScores {
     goals_conceded: u8,
 }
 
+fn update_team_scores(prev_score: &mut TeamScores, scored: u8, conceded: u8) {
+    prev_score.goals_scored += scored;
+    prev_score.goals_conceded += conceded;
+}
+
 fn build_scores_table(results: &str) -> HashMap<&str, TeamScores> {
     // The name of the team is the key and its associated struct is the value.
     let mut scores = HashMap::<&str, TeamScores>::new();
@@ -31,6 +36,12 @@ fn build_scores_table(results: &str) -> HashMap<&str, TeamScores> {
         // Keep in mind that goals scored by team 1 will be the number of goals
         // conceded by team 2. Similarly, goals scored by team 2 will be the
         // number of goals conceded by team 1.
+        scores.entry(team_1_name)
+            .and_modify(|prev_score| update_team_scores(prev_score, team_1_score, team_2_score))
+            .or_insert(TeamScores{goals_scored: team_1_score, goals_conceded: team_2_score});
+        scores.entry(team_2_name)
+            .and_modify(|prev_score| update_team_scores(prev_score, team_2_score, team_1_score))
+            .or_insert(TeamScores{goals_scored: team_2_score, goals_conceded: team_1_score});
     }
 
     scores
